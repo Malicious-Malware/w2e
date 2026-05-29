@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>love. — wave to earth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="lyrics">
+
+        <div class="line"></div>
+
+        <div class="line">사람 사이 사람</div>
+        <div class="line">바람 사이 바람</div>
+        <div class="line">각자의 염원이 바래고</div>
+        <div class="line">덧칠되어</div>
+
+        <div class="line">ooh...</div>
+        <div class="line">발이 닿을 만큼 굳어지면</div>
+
+        <div class="line">ah-oh...</div>
+        <div class="line">비로소 내 세상이 되어줘</div>
+
+        <div class="line">나의 작은 마음도</div>
+        <div class="line">그 안에 자란 나음도</div>
+        <div class="line">부서지고 굳어지고</div>
+        <div class="line">녹아내리고나면</div>
+        <div class="line">그제서야 보이는 나의 영원</div>
+
+        <div class="line">♪ instrumental fill ♪</div>
+
+        <div class="line">사람 사이 사랑</div>
+        <div class="line">모두 함께 모여서</div>
+        <div class="line">영원을 바라고</div>
+        <div class="line">몸 마음 묻어내면</div>
+
+        <div class="line">비로소 우리의 세상이 완벽해</div>
+
+        <div class="line">사랑으로</div>
+        <div class="line">사랑으로</div>
+
+        <div class="line">나의 작은 마음도</div>
+        <div class="line">그 안에 작은 파도처럼</div>
+        <div class="line">부서지고 밀려와선</div>
+        <div class="line">네게 녹아내리고</div>
+        <div class="line">그제서야 보이는 나의 영원</div>
+
+        <div class="line">♪ outro ♪</div>
+
+    </div>
+
+<script>
+ 
+const lines = document.querySelectorAll(".line");
+const bg = document.querySelector(".bg");
+
+/*
+  Each item = when the line should appear (in seconds)
+  You control sync here, NOT delays
+*/
+
+const lyrics = [
+  { t: 0, text: "♪ instrumental intro ♪" },
+
+  { t: 12.5, text: "사람 사이 사람" },
+  { t: 16.1, text: "바람 사이 바람" },
+  { t: 19.5, text: "각자의 염원이 바래고" },
+  { t: 24.2, text: "덧칠되어" },
+
+  { t: 28.0, text: "ooh..." },
+  { t: 33.0, text: "발이 닿을 만큼 굳어지면" },
+
+  { t: 38.0, text: "ah-oh..." },
+  { t: 44.0, text: "비로소 내 세상이 되어줘" },
+
+  { t: 50.0, text: "나의 작은 마음도" },
+  { t: 53.8, text: "그 안에 자란 나음도" },
+  { t: 58.0, text: "부서지고 굳어지고" },
+  { t: 62.5, text: "녹아내리고나면" },
+  { t: 67.0, text: "그제서야 보이는 나의 영원" },
+
+  { t: 78.0, text: "사람 사이 사랑" },
+  { t: 81.5, text: "모두 함께 모여서" },
+  { t: 85.0, text: "영원을 바라고" },
+  { t: 89.5, text: "몸 마음 묻어내면" },
+
+  { t: 95.0, text: "비로소 우리의 세상이 완벽해" },
+  { t: 101.0, text: "사랑으로" },
+  { t: 104.5, text: "사랑으로" },
+
+  { t: 110.0, text: "나의 작은 마음도" },
+  { t: 114.0, text: "그 안에 작은 파도처럼" },
+  { t: 118.0, text: "부서지고 밀려와선" },
+  { t: 122.0, text: "네게 녹아내리고" },
+  { t: 126.0, text: "그제서야 보이는 나의 영원" },
+
+  { t: 140.0, text: "♪ outro ♪" }
+];
+
+let startTime = Date.now();
+let index = 0;
+let paused = false;
+let pauseTime = 0;
+
+function update() {
+
+  if (paused) return;
+
+  let currentTime = (Date.now() - startTime) / 1000;
+
+  if (index < lyrics.length && currentTime >= lyrics[index].t) {
+
+    lines.forEach(l => l.classList.remove("active"));
+
+    lines[index].classList.add("active");
+
+    index++;
+  }
+
+  requestAnimationFrame(update);
+}
+
+function start() {
+  update();
+}
+
+window.addEventListener("click", () => {
+
+  paused = !paused;
+
+  if (paused) {
+    pauseTime = Date.now();
+    bg.style.animationPlayState = "paused";
+    document.body.classList.add("paused");
+  } else {
+    startTime += Date.now() - pauseTime;
+    bg.style.animationPlayState = "running";
+    document.body.classList.remove("paused");
+    update();
+  }
+
+});
+
+start();
+
+</script>
+
+</body>
+</html>
